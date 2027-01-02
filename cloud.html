@@ -5,9 +5,9 @@
 @media(max-width:600px){#likes{max-width:none;flex:1 1 55%}}.row span{font-weight:650}.row button:after{content:" ⧉";color:#7290ad}#suggest:not(:empty){margin:0 0 16px;display:flex;flex-wrap:wrap;gap:7px}#suggest small{width:100%}#suggest button{background:#e2eaf8;color:#214776;padding:8px 13px;border-radius:24px;font-size:14px}.visualActions,.vrow{display:flex;gap:8px;margin-top:10px;align-items:center}.visualActions button{flex:1;padding:11px 4px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}.visualActions button:first-child,#enroll{background:#ce2340;color:white}.visualActions svg{width:20px;height:20px}.vrow img{width:72px;height:75px;object-fit:contain;border-radius:10px;background:white}.vrow button{flex:1;text-align:left;font-size:13px}.vrow small{display:block;margin-top:4px}.vitem{padding:10px 0;border-bottom:1px solid #dde3ea}.vitem>button{width:100%;margin-top:6px;font-size:13px;padding:8px;color:#22457b;background:#f2f6fc}#visualBody input{width:100%;font-size:16px}#visualBody>img{width:100%;height:160px;object-fit:contain;margin-top:10px;border-radius:13px;background:#f1f4f8}#vs{padding:12px;background:#f1f5fb;border-radius:13px;color:#334861;font-size:14px}.vrow button small{font-weight:500}#visual details{margin:15px 0}#visual summary{cursor:pointer}#visual button:disabled{opacity:.6}
 .otherColors{margin:10px 0}.otherColors button{display:flex;align-items:center;width:100%;gap:8px;text-align:left;margin-top:4px;font-size:12px;background:#f3f6fa}.otherColors img{width:52px;height:54px;object-fit:contain}#controls15{display:flex;gap:4px;flex-wrap:wrap}#controls15 select{min-width:0;flex:1 1 40%;font-size:14px}#crop15{display:block;width:175px;height:175px;margin:8px auto;border-radius:12px}#visualBody #work>img:first-child:not(#crop15){display:none}#crop15{object-fit:contain}#vs button{font-size:13px;padding:8px;background:#16375d;color:white}#work>button{margin:6px 0;width:100%}#visualBody:has(#vs)>p:first-child{display:none}#visualBody #crop15{height:118px;width:100%;object-fit:contain}#visualBody #aids18 button{background:#e6f2ee;color:#205d4f;margin:4px 3px;font-size:13px}#visualBody #vs{margin:6px 0}#work>button{font-size:13px}#visualBody #work #controls15 select{flex:1 1 28%;padding:8px 4px}#visualBody .vrow img{width:86px;height:90px}#visualBody #work .visualActions button{font-size:13px}</style>
 <style>[hidden]{display:none!important}#login19{max-width:440px;margin:12px auto}#login19 input{width:100%;padding:13px;border:1px solid #cad4de;border-radius:10px;margin:6px 0 14px}#login19 button{width:100%}#status19{flex:1}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script><body><header><div class="wrap"><nav><button id="logo" aria-label="Rota"><i></i>ROTA</button><span>CLOUD / V19</span></nav><h1>Consulta de imagens</h1></div></header>
-<main><div class="panel"><div class="line"><span id="status19" role="status">Acesso da equipe</span><button hidden id="refresh19">Atualizar</button><button hidden id="exit19">Sair</button></div>
-<form id="login19"><h2>Entrar no ROTA</h2><details id="setup19"><summary>Conexão com o Supabase</summary><label>URL do projeto<input required type="url" id="url19" placeholder="https://projeto.supabase.co"></label><label>Chave publicável<input required id="key19" placeholder="sb_publishable_…"></label></details>
-<label>E-mail<input id="email19" required type="email" autocomplete="username"></label><label>Senha<input required id="pass19" type="password" autocomplete="current-password"></label><button class="primary">Entrar</button><p><a href="index.html">Abrir versão local</a></p></form></div><section hidden id="catalog19"><div class="panel"><div class="search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="q" autocomplete="off" placeholder="Nome, descrição, SKU ou EAN" aria-label="Pesquisar produtos"><button id="clear" aria-label="Apagar pesquisa">×</button></div>
+<main><div class="panel"><div class="line"><span id="status19" role="status">Acesso da equipe · ROTA Cloud</span><button hidden id="refresh19">Atualizar</button><button hidden id="exit19">Sair</button></div>
+<form id="login19"><h2>Entrar no ROTA</h2><details hidden id="setup19"><summary>Conexão com o Supabase</summary><label>URL do projeto<input required type="url" id="url19" placeholder="https://projeto.supabase.co"></label><label>Chave publicável<input required id="key19" placeholder="sb_publishable_…"></label></details>
+<label>E-mail<input id="email19" required type="email" autocomplete="username"></label><label>Senha<input required id="pass19" type="password" autocomplete="current-password"></label><button class="primary">Entrar</button><button style="margin-top:9px" type="submit" id="signup19">Criar conta</button><p><a href="index.html">Abrir versão local</a></p></form></div><section hidden id="catalog19"><div class="panel"><div class="search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="q" autocomplete="off" placeholder="Nome, descrição, SKU ou EAN" aria-label="Pesquisar produtos"><button id="clear" aria-label="Apagar pesquisa">×</button></div>
 <div class="visualActions"><button id="lens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Buscar por foto</button><button id="labelSearch">Ler etiqueta</button></div>
 <div class="filters"><select id="cat" aria-label="Categoria"></select><select id="brand" aria-label="Marca"></select><select id="size" aria-label="Tamanho"></select><select id="color" aria-label="Cor"></select><button id="likes">♡ Favoritos</button><button id="reset" hidden>Limpar filtros</button></div></div>
 <div class="line"><h2 id="heading">Produtos</h2><small id="count" aria-live="polite"></small></div><div id="suggest" aria-live="polite"></div><div id="grid"></div><div id="empty" hidden></div><button id="more">Mostrar mais</button></section></main>
@@ -880,14 +880,23 @@ async function start19(credentials){
  const key=$('key19').value.trim()
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!/^sb_publishable_[\w-]+$/.test(key))throw Error('Informe a URL do projeto e a chave publicável.')
  if(!window.supabase)throw Error('Confira a conexão e recarregue a página.')
- client=window.supabase.createClient(url,key,{auth:{storage:sessionStorage,storageKey:'rota19-session',detectSessionInUrl:false}})
- if(credentials){
+ client??=window.supabase.createClient(url,key,{auth:{storage:sessionStorage,storageKey:'rota19-session',detectSessionInUrl:false}})
+ if(credentials==='signup'){
+ const email=$('email19').value.trim()
+ const password=$('pass19').value
+ if(password.length<8)throw Error('Use uma senha com pelo menos 8 caracteres.')
+ const options=location.protocol==='https:'?{emailRedirectTo:location.origin+location.pathname}:{}
+ const created=await result(client.auth.signUp({email,password,options}))
+ $('pass19').value=''
+ if(!created.session){$('status19').textContent='Confira seu e-mail, confirme a conta e volte aqui para entrar. Se já tiver cadastro, use Entrar.';return}
+ }else if(credentials){
  await result(client.auth.signInWithPassword({email:$('email19').value.trim(),password:$('pass19').value}))
  $('pass19').value=''
  }
  const session=(await result(client.auth.getSession())).session
  if(!session)return
  $('exit19').hidden=false
+ await result(client.rpc("rota_accept"))
  const member=await result(client.from('rota_members').select('role').eq('user_id',session.user.id).maybeSingle())
  if(!member)throw Error('Conta sem acesso. Peça a liberação ao administrador.')
  uid=session.user.id;admin19=member.role==='admin'
@@ -897,11 +906,11 @@ async function start19(credentials){
  $('login19').hidden=true
  client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'&&uid)location.reload()})
  await sync19()
- }catch(e){$('status19').textContent=e.message}
+ }catch(e){$('status19').textContent=e.message==='Invalid login credentials'?'Confira o e-mail e a senha. Se for seu primeiro acesso, toque em Criar conta.':e.message}
 }
-const [endpoint,pubkey]=window.ROTA_CONFIG||JSON.parse(localStorage.getItem('rota19config')||'["",""]')
+const [endpoint,pubkey]=["https://pehakcmgbhvdmadlqxeq.supabase.co","sb_publishable_xYMbo2T49xtz9bw61PfkKA_kJCooeeQ"]
 $('url19').value=endpoint;$('key19').value=pubkey;$('setup19').open=!endpoint
-$('login19').onsubmit=e=>{e.preventDefault();start19(true)}
+$('login19').onsubmit=e=>{e.preventDefault();start19(e.submitter?.id==='signup19'?'signup':true)}
 if(endpoint)start19(false)
 setInterval(()=>{if(!document.hidden)sync19()},60000)
 window.addEventListener('focus',sync19)
