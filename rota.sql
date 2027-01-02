@@ -11,12 +11,12 @@ alter table public.rota_photos enable row level security;
 revoke all on public.rota_members,public.rota_state,public.rota_products,public.rota_photos from public,anon,authenticated;
 grant select on public.rota_members,public.rota_state,public.rota_products,public.rota_photos to authenticated;
 create policy own_role on public.rota_members for select to authenticated using(user_id=(select auth.uid()));
-create policy read_state on public.rota_state for select to authenticated using(exists(select from public.rota_members));
-create policy read_products on public.rota_products for select to authenticated using(exists(select from public.rota_members));
-create policy read_photos on public.rota_photos for select to authenticated using(exists(select from public.rota_members));
+create policy read_state on public.rota_state for select to authenticated using(exists(select from public.rota_members where user_id=(select auth.uid())));
+create policy read_products on public.rota_products for select to authenticated using(exists(select from public.rota_members where user_id=(select auth.uid())));
+create policy read_photos on public.rota_photos for select to authenticated using(exists(select from public.rota_members where user_id=(select auth.uid())));
 insert into storage.buckets(id,name,public) values('rota-private','rota-private',false);
-create policy rota_download on storage.objects for select to authenticated using(bucket_id='rota-private' and exists(select from public.rota_members));
-create policy rota_upload on storage.objects for insert to authenticated with check(bucket_id='rota-private' and exists(select from public.rota_members where role='admin'));
+create policy rota_download on storage.objects for select to authenticated using(bucket_id='rota-private' and exists(select from public.rota_members where user_id=(select auth.uid())));
+create policy rota_upload on storage.objects for insert to authenticated with check(bucket_id='rota-private' and exists(select from public.rota_members where user_id=(select auth.uid()) and role='admin'));
 create function public.rota_publish(p_rows jsonb,p_pack text,p_rev int) returns void language plpgsql security definer set search_path='' as $$
 begin
  if not exists(select from public.rota_members where user_id=auth.uid() and role='admin') then raise exception 'Acesso negado'; end if;
@@ -47,3 +47,16 @@ end $$;
 revoke all on function public.rota_publish(jsonb,text,int),public.rota_photo(text,jsonb) from public,anon;
 grant execute on function public.rota_publish(jsonb,text,int),public.rota_photo(text,jsonb) to authenticated;
 commit;
+
+create schema if not exists rota_private;
+revoke all on schema rota_private from public,anon,authenticated;
+create table rota_private.invites(email text primary key,role text not null check(role in ('admin','team')));
+alter table rota_private.invites enable row level security;
+revoke all on rota_private.invites from public,anon,authenticated;
+create function public.rota_accept() returns void language plpgsql security definer set search_path='' as $$
+begin
+with invitation as (delete from rota_private.invites i using auth.users u where u.id=auth.uid() and u.email_confirmed_at is not null and lower(u.email)=i.email returning i.role)
+insert into public.rota_members(user_id,role) select auth.uid(),role from invitation on conflict(user_id) do nothing;
+end $$;
+revoke all on function public.rota_accept() from public,anon;
+grant execute on function public.rota_accept() to authenticated;
